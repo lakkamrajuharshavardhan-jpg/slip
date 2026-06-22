@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-red: #C30B24;      /* Deep crimson red from Priya */
+  --color-primary-red-hover: #A6091D;
+  --color-bg-cream: #FAF9F5;         /* Soft warm cream background */
+  --color-bg-white: #FFFFFF;
+  --color-brand-gold: #D4AF37;       /* Accent Gold */
+  --color-text-charcoal: #111111;    /* Primary dark body text */
+  --color-text-muted: #666666;
+  --color-border-gray: #E5E5E5;
+  --font-serif: 'Playfair Display', 'Georgia', serif;
+  --font-sans: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Custom styling for gourmet light theme */
+@layer base {
+  body {
+    background-color: var(--color-bg-cream);
+    color: var(--color-text-charcoal);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .light-nav {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--color-border-gray);
+  }
+
+  .premium-card {
+    background: var(--color-bg-white);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 15px -3px rgba(0, 0, 0, 0.03);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .premium-card:hover {
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.07);
+    border-color: rgba(195, 11, 36, 0.2);
+    transform: translateY(-2px);
+  }
+
+  .button-red {
+    background-color: var(--color-primary-red);
+    color: var(--color-bg-white);
+    transition: all 0.2s ease-in-out;
+  }
+
+  .button-red:hover:not(:disabled) {
+    background-color: var(--color-primary-red-hover);
+    box-shadow: 0 4px 12px rgba(195, 11, 36, 0.15);
+  }
+
+  .button-outline {
+    border: 1px solid var(--color-border-gray);
+    color: var(--color-text-charcoal);
+    background: var(--color-bg-white);
+    transition: all 0.2s;
+  }
+
+  .button-outline:hover:not(:disabled) {
+    border-color: var(--color-primary-red);
+    color: var(--color-primary-red);
+    background: rgba(195, 11, 36, 0.02);
+  }
+
+  .text-title {
+    font-family: var(--font-serif);
+    font-weight: 700;
+  }
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(195, 11, 36, 0.15);
+  border-radius: 3px;
+  transition: all 0.3s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary-red);
+}
+
+/* Float WhatsApp animation */
+@keyframes pulse-whatsapp {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(34, 197, 94, 0.5);
+  }
+}
+
+.animate-whatsapp {
+  animation: pulse-whatsapp 3s infinite ease-in-out;
+}
